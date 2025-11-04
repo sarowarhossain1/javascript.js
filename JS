@@ -1,0 +1,134 @@
+function highFeet(inch){
+    const jahid = inch / 12
+    const jahidConvert = parseInt(jahid);
+    const jahidRemaining = inch % 12
+    const jahidResultCnvert = jahidConvert + ' fit ' + jahidRemaining + ' inch '
+    return jahidResultCnvert
+}
+const jahidResult = highFeet(80)
+console.log(jahidResult)
+; 🧩 লাইন-বাই-লাইন ব্যাখ্যা:
+1️⃣ function highFeet(inch){
+👉 এখানে তুমি একটা function তৈরি করছো যার নাম highFeet
+এটি একটা parameter নিচ্ছে — inch, অর্থাৎ ব্যবহারকারী কত ইঞ্চি সেটা ইনপুট দিবে।
+
+2️⃣ const jahid = inch / 12
+👉 যেহেতু ১ ফুটে ১২ ইঞ্চি থাকে, তাই মোট ইঞ্চি (inch) কে ১২ দিয়ে ভাগ করলে মোট ফুট (feet) পাওয়া যায়।
+উদাহরণ:
+80 / 12 = 6.6666...
+
+তাহলে jahid ভেরিয়েবল এখন হবে 6.6666...
+
+3️⃣ const jahidConvert = parseInt(jahid);
+👉 parseInt() ফাংশনটি দশমিক সংখ্যার পুরো সংখ্যা অংশ (integer part) নেয়, অর্থাৎ ভগ্নাংশ বাদ দেয়।
+তাহলে 6.6666 → 6 হয়ে যাবে।
+এখন jahidConvert = 6
+
+4️⃣ const jahidRemaining = inch % 12
+👉 % মানে হচ্ছে modulus operator — এটি ভাগশেষ বের করে।
+তুমি জানতে চাও, ৮০ ইঞ্চি থেকে ৬ ফুট বাদ দিলে কয় ইঞ্চি বাকি থাকে।
+
+80 % 12 = 8
+কারণ ১২ × ৬ = ৭২
+৮০ - ৭২ = ৮ ইঞ্চি বাকি।
+
+তাহলে jahidRemaining = 8
+
+5️⃣
+js
+Copy code
+const jahidResultCnvert = jahidConvert + ' fit ' + jahidRemaining + ' inch '
+👉 এই লাইনটি একটি string বানাচ্ছে, যাতে ফুট আর ইঞ্চি সুন্দরভাবে লেখা যায়।
+
+jahidConvert = 6
+jahidRemaining = 8
+
+তাহলে ফলাফল হবে:
+'6 fit 8 inch'
+
+6️⃣ return jahidResultCnvert
+👉 ফাংশনটি এখন সেই স্ট্রিংটা রিটার্ন করছে, মানে ফাংশনের বাইরে পাঠাচ্ছে।
+
+7️⃣
+js
+Copy code
+const jahidResult = highFeet(80)
+👉 এখানে ফাংশনকে কল করা হয়েছে 80 ইঞ্চি দিয়ে।
+তাহলে ফাংশন রিটার্ন করবে: '6 fit 8 inch'
+
+8️⃣ console.log(jahidResult)
+👉 এখন সেই ফলাফল কনসোলে প্রিন্ট হবে।
+
+💻 Output:
+
+Copy code
+6 fit 8 inch
+✅ সংক্ষেপে
+৮০ ইঞ্চি = ৬ ফুট ৮ ইঞ্চি
+
+চাও চাইলে আমি এই কোডটা একটু সুন্দরভাবে (formatted version) বা ES6 টেমপ্লেট লিটারেল দিয়ে করে দিতে পারি যাতে আরও readable হয়।
+চাও কি আমি সেইভাবে লিখে দিই?
+
+
+You said:
+OK
+
+
+ChatGPT said:
+দারুন! 😄
+চল তাহলে আমি তোমার কোডটাকে আরও সুন্দর ও আধুনিকভাবে (ES6 style) লিখে দিই — যাতে পড়তেও সহজ হয়, আর বোঝাও যায় দ্রুত।
+
+💡 নতুন ভার্সন:
+js
+Copy code
+function highFeet(inch) {
+  const feet = Math.floor(inch / 12); // পূর্ণ ফুট হিসাব করা
+  const remainingInch = inch % 12;    // বাকি ইঞ্চি বের করা
+
+  return `${feet} ft ${remainingInch} in`; // টেমপ্লেট লিটারেল ব্যবহার
+}
+
+const result = highFeet(80);
+console.log(result);
+🔍 লাইন-বাই-লাইন ব্যাখ্যা:
+1️⃣ function highFeet(inch) { ... }
+👉 আগের মতোই — একটা ফাংশন যা ইঞ্চিকে ফুটে রূপান্তর করবে।
+
+2️⃣ const feet = Math.floor(inch / 12);
+👉 Math.floor() ফাংশনটি parseInt() এর মতোই কাজ করে,
+তবে এটি সবসময় নিচের পূর্ণ সংখ্যা নেয়।
+৮০ ÷ ১২ = ৬.৬৬ → Math.floor(6.66) = 6
+
+3️⃣ const remainingInch = inch % 12;
+👉 ৮০ ইঞ্চির মধ্যে ১২ দিয়ে ভাগের বাকিটা বের করে।
+৮০ % ১২ = ৮ → মানে ৮ ইঞ্চি বাকি।
+
+4️⃣ return `${feet} ft ${remainingInch} in`;
+👉 এখানে template literal (``) ব্যবহার করা হয়েছে —
+এতে string এর ভেতরে সহজে ভ্যারিয়েবল বসানো যায়।
+ফলাফল হবে:
+6 ft 8 in
+
+5️⃣
+js
+Copy code
+const result = highFeet(80);
+console.log(result);
+👉 এখন ফাংশন কল করলে কনসোলে দেখাবে:
+
+Copy code
+6 ft 8 in
+✅ আউটপুট:
+Copy code
+6 ft 8 in
+চাও চাইলে আমি এই কোডটা এমনভাবে বানিয়ে দিতে পারি যাতে তুমি ফুট ও ইঞ্চি ইনপুট দিলে আবার ইঞ্চিতে কনভার্ট করতে পারো — মানে দুই দিকেই কাজ করবে (feet ↔ inch)।
+তুমি কি সেই ভার্সনটা চাও?
+
+
+
+
+Attach
+
+Search
+
+Study
